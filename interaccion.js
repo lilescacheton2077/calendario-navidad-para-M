@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // SEGURIDAD: Verificamos la fecha REAL del dispositivo
     const hoy = new Date();
     const diaActual = hoy.getDate();
-    const mesActual = hoy.getMonth() + 1; // 12 = Diciembre
+    const mesActual = hoy.getMonth()+1; // 12 = Diciembre
 
     // RECORREMOS LAS CAJAS
     cajas.forEach(caja => {
