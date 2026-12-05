@@ -112,7 +112,12 @@ header p {
     color: #ffd700;
     cursor: pointer;
     position: relative;
-    transition: all 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     animation: floatIn 0.6s ease-out backwards;
     overflow: hidden;
@@ -172,13 +177,16 @@ header p {
 
 .box.opened::after {
     content: '🎁';
-    font-size: 1.8rem;
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    font-size: 1.1rem;
     opacity: 1;
     animation: popIn 0.5s ease;
 }
 
 .box.opened span {
-    display: none;
+    display: block;
 }
 
 /* --- MODAL --- */
@@ -211,6 +219,22 @@ header p {
     animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     max-height: 90vh;
     overflow-y: auto;
+}
+
+#modal-contenido-dinamico.day-opening > * {
+    animation: day-content-reveal 600ms ease-out both;
+}
+
+#modal-contenido-dinamico.day-opening > :nth-child(2) {
+    animation-delay: 80ms;
+}
+
+#modal-contenido-dinamico.day-opening > :nth-child(3) {
+    animation-delay: 160ms;
+}
+
+#modal-contenido-dinamico.day-opening > :nth-child(4) {
+    animation-delay: 240ms;
 }
 
 .modal-content img,
@@ -419,11 +443,450 @@ header p {
     font-size: 0.9rem;
 }
 
-/* --- REGALO FINAL --- */
-.regalo-final {
-    font-size: 4rem;
-    margin: 10px 0 0;
-    animation: pulse 2s infinite;
+/* --- ESCENA PIXEL ART DEL DÍA 24 --- */
+.pixel-scene {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 360px);
+    height: clamp(190px, 62vw, 250px);
+    margin: 16px auto;
+    overflow: hidden;
+    border: 4px solid #25213f;
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 20% 22%, #ffe994 0 2px, transparent 3px),
+        radial-gradient(circle at 76% 18%, #ffe994 0 2px, transparent 3px),
+        radial-gradient(circle at 57% 35%, #c9e8ff 0 2px, transparent 3px),
+        linear-gradient(180deg, #111b43 0%, #38245a 72%, #702d55 100%);
+    image-rendering: pixelated;
+}
+
+.pixel-scene::before {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, #302448 0 16px, #3b2b50 16px 32px);
+    content: '';
+}
+
+.pixel-heart {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    z-index: 1;
+    width: clamp(34px, 12vw, 48px);
+    height: auto;
+    opacity: 0;
+    image-rendering: pixelated;
+    transform: translateX(-50%) scale(0.3);
+    animation: pixel-heart-appear 700ms steps(5, end) 2.85s forwards;
+}
+
+.pixel-person {
+    position: absolute;
+    bottom: 16px;
+    z-index: 2;
+    --pixel-person-width: clamp(56px, 20vw, 72px);
+    width: var(--pixel-person-width);
+    line-height: 0;
+}
+
+.pixel-person svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    image-rendering: pixelated;
+}
+
+.pixel-person--boy {
+    left: calc(50% - var(--pixel-person-width) - 4px);
+    transform: translateX(calc(var(--pixel-person-width) + 4px - 80vw));
+    animation: pixel-boy-arrives 2.4s steps(24, end) 0.2s forwards;
+}
+
+.pixel-person--girl {
+    right: calc(50% - var(--pixel-person-width) - 4px);
+    transform: translateX(calc(80vw - var(--pixel-person-width) - 4px));
+    animation: pixel-girl-arrives 2.4s steps(24, end) 0.2s forwards;
+}
+
+.pixel-head {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.pixel-head--boy {
+    animation: pixel-boy-kiss 700ms steps(2, end) 2.65s both;
+}
+
+.pixel-head--girl {
+    animation: pixel-girl-kiss 700ms steps(2, end) 2.65s both;
+}
+
+.modal--pixel-scene .pixel-firework {
+    position: absolute;
+    bottom: 8px;
+    z-index: 3;
+    width: 6px;
+    height: 6px;
+    animation: pixel-firework-rise var(--firework-duration) ease-out var(--launch-delay) infinite;
+}
+
+.pixel-firework--left {
+    left: 11%;
+    --burst-color: #ffd34f;
+    --rocket-color: #ff875c;
+    --launch-delay: 3.15s;
+    --firework-duration: 3.8s;
+}
+
+.pixel-firework--right {
+    right: 11%;
+    --burst-color: #ff6e9a;
+    --rocket-color: #ffe15a;
+    --launch-delay: 3.55s;
+    --firework-duration: 4.2s;
+}
+
+.pixel-firework--center {
+    left: calc(50% - 6px);
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    --launch-delay: 3.95s;
+    --firework-duration: 4.6s;
+    --firework-rise: clamp(-520px, -54vh, -260px);
+}
+
+.modal--pixel-scene .pixel-firework__rocket,
+.modal--pixel-scene .pixel-firework__burst {
+    position: absolute;
+    display: block;
+    width: 5px;
+    height: 5px;
+}
+
+.modal--pixel-scene .pixel-firework__rocket {
+    bottom: 0;
+    left: 0;
+    background: var(--rocket-color);
+    box-shadow: 0 6px #ffb346;
+    animation: pixel-rocket-loop var(--firework-duration) linear var(--launch-delay) infinite;
+}
+
+.modal--pixel-scene .pixel-firework__burst {
+    top: 0;
+    left: 0;
+    background: var(--burst-color);
+    box-shadow:
+        0 -16px var(--burst-color),
+        0 16px var(--burst-color),
+        -16px 0 var(--burst-color),
+        16px 0 var(--burst-color),
+        -11px -11px var(--burst-color),
+        11px -11px var(--burst-color),
+        -11px 11px var(--burst-color),
+        11px 11px var(--burst-color);
+    opacity: 0;
+    transform: scale(0.2);
+    animation: pixel-firework-burst var(--firework-duration) steps(3, end) var(--launch-delay) infinite;
+}
+
+.modal--pixel-scene .pixel-firework--right .pixel-firework__burst--diamond {
+    box-shadow:
+        0 -18px var(--burst-color),
+        0 18px var(--burst-color),
+        -18px 0 var(--burst-color),
+        18px 0 var(--burst-color),
+        -13px -13px var(--burst-color),
+        13px -13px var(--burst-color),
+        -13px 13px var(--burst-color),
+        13px 13px var(--burst-color);
+}
+
+.modal--pixel-scene .pixel-firework--center .pixel-firework__rocket {
+    width: 10px;
+    height: 10px;
+}
+
+.modal--pixel-scene .pixel-firework__burst--large {
+    width: 12px;
+    height: 12px;
+    box-shadow:
+        0 -52px var(--burst-color),
+        0 52px var(--burst-color),
+        -52px 0 var(--burst-color),
+        52px 0 var(--burst-color),
+        -37px -37px var(--burst-color),
+        37px -37px var(--burst-color),
+        -37px 37px var(--burst-color),
+        37px 37px var(--burst-color),
+        0 -26px var(--halo-color),
+        0 26px var(--halo-color),
+        -26px 0 var(--halo-color),
+        26px 0 var(--halo-color);
+}
+
+.modal--pixel-scene .pixel-firework__burst--halo {
+    width: 6px;
+    height: 6px;
+    background: var(--halo-color);
+    box-shadow:
+        0 -64px var(--halo-color),
+        0 64px var(--halo-color),
+        -64px 0 var(--halo-color),
+        64px 0 var(--halo-color),
+        -45px -45px var(--halo-color),
+        45px -45px var(--halo-color),
+        -45px 45px var(--halo-color),
+        45px 45px var(--halo-color);
+    animation-delay: calc(var(--launch-delay) + 100ms);
+}
+
+.pixel-scene-caption {
+    margin-top: 12px !important;
+    color: #555 !important;
+}
+
+@keyframes pixel-boy-arrives {
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pixel-girl-arrives {
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pixel-boy-kiss {
+    0%,
+    35% {
+        transform: translateX(0) rotate(0);
+    }
+
+    70%,
+    100% {
+        transform: translateX(50%) rotate(10deg);
+    }
+}
+
+@keyframes pixel-girl-kiss {
+    0%,
+    35% {
+        transform: translateX(0) rotate(0);
+    }
+
+    70%,
+    100% {
+        transform: translateX(-12%) rotate(-10deg);
+    }
+}
+
+@keyframes pixel-heart-appear {
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+@keyframes pixel-firework-rise {
+    0% {
+        transform: translateY(0);
+    }
+
+    30%,
+    to {
+        transform: translateY(var(--firework-rise, clamp(-360px, -35vh, -150px)));
+    }
+}
+
+@keyframes pixel-rocket-loop {
+    0%,
+    20% {
+        opacity: 1;
+    }
+
+    30%,
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pixel-firework-burst {
+    30% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(0.75);
+    }
+
+    62% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    72%,
+    100% {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes day-content-reveal {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* --- ESCENA FINAL A PANTALLA COMPLETA --- */
+.modal.modal--pixel-scene {
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    background: #10152f;
+    backdrop-filter: none;
+}
+
+.modal.modal--pixel-scene .modal-content {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #10152f;
+    color: white;
+    box-shadow: none;
+    animation: none;
+}
+
+.modal--pixel-scene #modal-contenido-dinamico {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0;
+}
+
+.modal--pixel-scene .modal-content h2 {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 28px);
+    right: 56px;
+    left: 56px;
+    z-index: 2;
+    width: auto;
+    margin: 0;
+    color: #ffe28a;
+    font-size: clamp(2.2rem, 7vw, 4.8rem);
+    line-height: 1.05;
+    text-shadow: 3px 4px #54264d, 0 0 16px rgba(255, 226, 138, 0.45);
+}
+
+.modal--pixel-scene .pixel-scene-intro,
+.modal--pixel-scene .pixel-scene-caption {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    width: min(calc(100% - 36px), 680px);
+    margin: 0 !important;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 226, 138, 0.45);
+    border-radius: 14px;
+    background: rgba(8, 12, 31, 0.78);
+    color: #fff !important;
+    font-size: clamp(1rem, 3.4vw, 1.35rem) !important;
+    line-height: 1.45;
+    text-shadow: 0 2px 3px #111;
+    transform: translateX(-50%);
+}
+
+.modal--pixel-scene .pixel-scene-intro {
+    top: clamp(112px, 18vh, 156px);
+}
+
+.modal--pixel-scene .pixel-scene-caption {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+}
+
+.modal--pixel-scene .pixel-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.modal--pixel-scene .pixel-scene::before {
+    height: clamp(80px, 15vh, 130px);
+    background: repeating-linear-gradient(90deg, #302448 0 28px, #3b2b50 28px 56px);
+}
+
+.modal--pixel-scene .pixel-heart {
+    top: 48%;
+    left: 50%;
+    width: clamp(60px, 12vw, 110px);
+}
+
+.modal--pixel-scene .pixel-person {
+    bottom: clamp(80px, 15vh, 130px);
+    --pixel-person-width: clamp(96px, 28vw, 180px);
+}
+
+.modal--pixel-scene .pixel-firework {
+    bottom: clamp(80px, 15vh, 130px);
+    --firework-rise: clamp(-440px, -50vh, -220px);
+}
+
+.modal--pixel-scene .pixel-firework--left {
+    left: 12%;
+}
+
+.modal--pixel-scene .pixel-firework--right {
+    right: 12%;
+}
+
+.modal--pixel-scene .pixel-firework--center {
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 12px;
+    --firework-rise: clamp(-520px, -47vh, -260px);
+}
+
+.modal--pixel-scene .close {
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: calc(env(safe-area-inset-right, 0px) + 14px);
+    width: 46px;
+    height: 46px;
+    border: 2px solid #ffd700;
+}
+
+#modal.modal--pixel-scene ~ #btn-musica {
+    display: none !important;
 }
 
 /* --- MODAL ABIERTO: BLOQUEAR SCROLL DEL FONDO --- */
@@ -444,5 +907,37 @@ body.modal-open {
 
     #intro-screen {
         transition: none;
+    }
+
+    .pixel-person--boy {
+        left: calc(50% - var(--pixel-person-width) - 4px);
+        transform: none;
+        animation: none;
+    }
+
+    .pixel-person--girl {
+        right: calc(50% - var(--pixel-person-width) - 4px);
+        transform: none;
+        animation: none;
+    }
+
+    .pixel-head {
+        animation: none;
+        transform: none;
+    }
+
+    .pixel-heart {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+        animation: none;
+    }
+
+    .pixel-firework {
+        display: none;
+    }
+
+    .modal--pixel-scene .pixel-scene-intro,
+    .modal--pixel-scene .pixel-scene-caption {
+        background: rgba(8, 12, 31, 0.9);
     }
 }

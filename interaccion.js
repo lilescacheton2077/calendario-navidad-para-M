@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function cerrarModal() {
         modal.style.display = 'none';
+        modal.classList.remove('modal--pixel-scene');
         document.body.classList.remove('modal-open');
         const video = modalContenido.querySelector('video');
         if (video) {
@@ -81,7 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. LÓGICA DEL CALENDARIO
-    const cajas = document.querySelectorAll('.box');
+    const calendario = document.getElementById('calendar');
+    const cajas = calendario.querySelectorAll('.box');
 
     // SEGURIDAD: fecha REAL del dispositivo (getDate = día del mes)
     const hoy = new Date();
@@ -104,11 +106,19 @@ document.addEventListener('DOMContentLoaded', () => {
     function mostrarDia(caja, dia) {
         marcarAbierta(caja);
         recordarAbierto(dia);
-        modalContenido.innerHTML = caja.querySelector('.contenido-oculto').innerHTML;
+        modalContenido.innerHTML = dia === 24
+            ? crearContenidoDia24()
+            : caja.querySelector('.contenido-oculto').innerHTML;
+        if (dia === 24) {
+            iniciarFuegosArtificiales(modalContenido.querySelector('.pixel-scene'));
+        }
+        modalContenido.classList.add('day-opening');
+        modal.classList.toggle('modal--pixel-scene', dia === 24);
         abrirModal();
     }
 
     function mostrarBloqueado(dia) {
+        modal.classList.remove('modal--pixel-scene');
         const titulo = esDiciembre ? '¡Tramposilla!' : 'Todavía no, cielo';
         const texto = esDiciembre
             ? `Aún no es día ${dia}. Toca esperar un poquito más... 😉`
@@ -123,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     cajas.forEach(caja => {
-        const dia = parseInt(caja.getAttribute('data-dia'), 10);
+        const dia = Number(caja.dataset.dia);
 
         caja.setAttribute('role', 'button');
         caja.setAttribute('aria-label', `Día ${dia}`);
@@ -136,21 +146,44 @@ document.addEventListener('DOMContentLoaded', () => {
             marcarAbierta(caja);
         }
 
-        const pulsar = () => {
-            if (caja.classList.contains('locked')) {
-                mostrarBloqueado(dia);
-            } else {
-                mostrarDia(caja, dia);
-            }
-        };
+    });
 
-        caja.addEventListener('click', pulsar);
-        caja.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                pulsar();
-            }
-        });
+    function obtenerCaja(event) {
+        if (!(event.target instanceof Element)) {
+            return null;
+        }
+
+        const caja = event.target.closest('.box');
+        return caja && calendario.contains(caja) ? caja : null;
+    }
+
+    function pulsarCaja(caja) {
+        const dia = Number(caja.dataset.dia);
+
+        if (caja.classList.contains('locked')) {
+            mostrarBloqueado(dia);
+        } else {
+            mostrarDia(caja, dia);
+        }
+    }
+
+    calendario.addEventListener('click', (event) => {
+        const caja = obtenerCaja(event);
+        if (caja) {
+            pulsarCaja(caja);
+        }
+    });
+
+    calendario.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') {
+            return;
+        }
+
+        const caja = obtenerCaja(event);
+        if (caja) {
+            event.preventDefault();
+            pulsarCaja(caja);
+        }
     });
 
     // 4. NIEVE (se omite si el usuario prefiere menos movimiento)
@@ -161,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function crearNieve() {
         const snowContainer = document.getElementById('snow-container');
         const numCopos = 30;
+        const copos = document.createDocumentFragment();
 
         snowContainer.innerHTML = '';
 
@@ -172,7 +206,9 @@ document.addEventListener('DOMContentLoaded', () => {
             copo.style.animationDuration = (Math.random() * 3 + 2) + 's';
             copo.style.fontSize = (Math.random() * 1 + 0.5) + 'rem';
             copo.style.animationDelay = Math.random() * 5 + 's';
-            snowContainer.appendChild(copo);
+            copos.appendChild(copo);
         }
+
+        snowContainer.appendChild(copos);
     }
 });
