@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // 1. INTRO + AUDIO
     const introScreen = document.getElementById('intro-screen');
     const mainContent = document.getElementById('main-content');
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { introScreen.style.display = 'none'; }, 1000);
 
         // Arrancamos la música aprovechando el toque de la intro
-        musica.volume = 0.4;
+        musica.volume = 0.2;
         musica.play().then(() => {
             btnMusica.style.display = 'block';
             btnMusica.textContent = '🔊';
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // SEGURIDAD: Verificamos la fecha REAL del dispositivo
     const hoy = new Date();
     const diaActual = hoy.getDate();
-    const mesActual = hoy.getMonth()+1; // 12 = Diciembre
+    const mesActual = hoy.getMonth() + 1; // 12 = Diciembre
 
     // RECORREMOS LAS CAJAS
     cajas.forEach(caja => {
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (mesActual !== 12 || diaCaja > diaActual) {
             caja.classList.add('locked');
-            
+
             caja.addEventListener('click', () => {
                 modalContenido.innerHTML = `
                     <div style="font-size:3rem; margin-bottom:10px;">🎅</div>
@@ -60,21 +60,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p>Aún no es día ${diaCaja}. Toca esperar un poquito más... 😉</p>
                 `;
                 const media = modalContenido.querySelector('img, video');
-                if(media) media.remove();
-                
+                if (media) media.remove();
+
                 modal.style.display = "flex";
             });
         } else {
             caja.addEventListener('click', () => {
-                
+
                 if (!caja.classList.contains('opened')) {
                     caja.classList.add('opened');
                     caja.querySelector('span').style.display = 'none';
                 }
-                
+
                 const contenido = caja.querySelector('.contenido-oculto').innerHTML;
                 modalContenido.innerHTML = contenido;
-                
+
                 const media = modalContenido.querySelector('img, video');
                 if (media) {
                     media.style.width = "100%";
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     media.style.marginTop = "15px";
                     media.style.display = "block";
                 }
-                
+
                 modal.style.display = "flex";
             });
         }
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     closeBtn.onclick = cerrarModal;
-    
+
     window.onclick = (event) => {
         if (event.target == modal) {
             cerrarModal();
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function crearNieve() {
         const snowContainer = document.getElementById('snow-container');
         const numCopos = 30;
-        
+
         snowContainer.innerHTML = '';
 
         for (let i = 0; i < numCopos; i++) {
