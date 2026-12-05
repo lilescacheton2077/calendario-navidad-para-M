@@ -3,8 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1a2c">
+    <meta name="description" content="Un calendario de adviento hecho a mano, con un detalle para ti cada día de diciembre.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Calendario de Adviento ❤️">
+    <meta property="og:description" content="Un detalle para ti cada día de diciembre ✨">
+    <meta property="og:image" content="fotos/opt/IMG20250615191510.jpg">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
     <title>Calendario de Adviento ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="decoracion.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap"
@@ -14,7 +24,7 @@
 <body>
 
     <!-- PANTALLA DE INTRO -->
-    <div id="intro-screen">
+    <div id="intro-screen" role="button" tabindex="0" aria-label="Abrir el calendario">
         <div class="intro-content">
             <h1 class="intro-title">Para ti,<br>Mi Amor</h1>
             <p class="intro-sub">Toca para abrir tu regalo...</p>
@@ -38,7 +48,8 @@
                     <p>Esto lo he creado con la tinta de mi corazón, el esfuerzo de mis músculos y un poquito de ayuda
                         de la IA para que el código no explotara. 😂 Pero cada línea está pensada para ti. ¡Espero que
                         te guste!</p>
-                    <img src="fotos/IMG20250615191510.jpg" alt="Mi persona favorita">
+                    <img src="fotos/opt/IMG20250615191510.jpg" alt="Mi persona favorita" loading="lazy"
+                        decoding="async">
                 </div>
             </div>
 
@@ -47,12 +58,12 @@
                 <span>2</span>
                 <div class="contenido-oculto">
                     <h2>Sin filtros, sin prisas</h2>
-                    <p>Con los ojos casi cerrados, despeinados y sin importarnos nada más, es cuando más sinceros somos.
-                        Esta foto no tiene grandes paisajes, solo tiene la verdad de lo cómodos que estamos juntos. A
-                        veces me entra una melancolía bonita al pensar en todos los años que nos quedan por delante, y
-                        me asusta un poco la idea de un mundo donde no estés tú para acariciarme el pelo. Gracias por
-                        ser mi calma, mi casa y mi persona favorita en este caos.</p>
-                    <img src="fotos/IMG20250613132350.jpg" alt="Día 2">
+                    <p>Con los ojos casi cerrados, despeinados y sin importarnos nada más, es cuando más sinceros
+                        somos. Esta foto no tiene grandes paisajes, solo tiene la verdad de lo cómodos que estamos
+                        juntos. A veces me entra una melancolía bonita al pensar en todos los años que nos quedan por
+                        delante, y me asusta un poco la idea de un mundo donde no estés tú para acariciarme el pelo.
+                        Gracias por ser mi calma, mi casa y mi persona favorita en este caos.</p>
+                    <img src="fotos/opt/IMG20250613132350.jpg" alt="Día 2" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -67,7 +78,7 @@
                         energía. Hay una melancolía bonita en saber que este momento exacto ya pasó, pero me llena de
                         paz saber que tenemos toda una vida por delante para seguir haciendo el tonto juntos, sin miedo
                         a lo que digan los demás.</p>
-                    <img src="fotos/1000053041.jpg" alt="Día 3">
+                    <img src="fotos/opt/1000053041.jpg" alt="Día 3" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -81,7 +92,7 @@
                         devorarte a besos cada segundo. Estoy en un proceso de actualización constante: borrando mis
                         cosas malas para ser mejor para ti, y añadiendo nuevas ideas para llevarte a la cama. Al final,
                         todo lo que hago es para verte sonreír (y algo más). 😏❤️</p>
-                    <img src="fotos/1000043540.jpg" alt="Día 4">
+                    <img src="fotos/opt/1000043540.jpg" alt="Día 4" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -97,7 +108,7 @@
                         que pasó antes de conocernos y en lo rápido que se fue el instituto, pero me consuela saber que
                         de todos esos recuerdos, tú eres el mejor con diferencia. Gracias por ser mi compañera de
                         deberes y de vida.</p>
-                    <img src="fotos/IMG20260213121534.jpg" alt="Foto 5">
+                    <img src="fotos/opt/IMG20260213121534.jpg" alt="Foto 5" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -113,10 +124,11 @@
                         hoy, 6 de diciembre, dos años después, me doy cuenta de que esos han sido los años de mayores
                         cambios y de mayor felicidad. Me encanta ser tu novio hoy y siempre. Por eso te dedico esta
                         canción, 'Hecha Pa' Mí', porque no hay nadie más hecha para mí que tú.</p>
-                    <video src="fotos/VID20250106210712.mp4" controls></video>
-                    <p style="margin-top: 15px;">
-                        <a href="https://youtu.be/IbE7peGTpmc" target="_blank"
-                            style="display: inline-block; padding: 10px 20px; background-color: #c0392b; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 0.9rem;">
+                    <video src="fotos/opt/VID20250106210712.mp4" poster="fotos/opt/poster-VID20250106210712.jpg"
+                        controls playsinline preload="none"></video>
+                    <p class="pie-video">
+                        <a class="btn-cancion" href="https://youtu.be/IbE7peGTpmc" target="_blank"
+                            rel="noopener noreferrer">
                             🎵 Escucha nuestra canción aquí
                         </a>
                     </p>
@@ -135,7 +147,7 @@
                         recuerdo perfectamente la emoción y las ganas inmensas de comerte a
                         besos. Cómo me encanta recordarte así, mi hermosa. Cómo me gustas y cómo me encanta saber que
                         ese día lo cambió todo.</p>
-                    <img src="fotos/IMG_20250106_23411412.jpeg" alt="Foto 7">
+                    <img src="fotos/opt/IMG_20250106_23411412.jpg" alt="Foto 7" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -158,7 +170,7 @@
                         existiendo. Aprecio cómo eres, cómo piensas, cómo sientes: eres gentil, hermosa, genial,
                         valiente, tierna, luminosa, terca cuando hace falta, única. Todo en ti es un detalle que quiero
                         coleccionar. Feliz segundo año, mi amor. 🎬❤️</p>
-                    <img src="fotos/1000053363.jpg" alt="Foto 8">
+                    <img src="fotos/opt/1000053363.jpg" alt="Foto 8" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -181,9 +193,9 @@
                         Por eso te agradezco que no me prometas cielos. Me prometes tierra: me prometes este cuerpo,
                         esta risa, esta locura, este presente. Y eres tan terrenal que te vuelves divina. Eres real,
                         viva, libre, intensa, genuina, valiente, luminosa, única. Feliz segundo año. No necesito un más
-                        allá: te tengo a ti, que es todo lo que hay. 🌍❤️</p>
+                        allá: te tengo a ti, que es todo lo que hay. #miau XDDD :P🌍❤️</p>
 
-                    <img src="fotos/IMG-20251206-WA0132.jpg" alt="Foto 9">
+                    <img src="fotos/opt/IMG-20251206-WA0132.jpg" alt="Foto 9" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -193,7 +205,7 @@
                 <div class="contenido-oculto">
                     <h2>Mi niño</h2>
                     <p>Sé que esta soy yo, pero me encanta esta foto porque sé que tú estabas detrás. Te quiero.</p>
-                    <img src="fotos/IMG_20250812-205853.jpg" alt="Foto 10">
+                    <img src="fotos/opt/IMG20250812205853.jpg" alt="Foto 10" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -203,7 +215,7 @@
                 <div class="contenido-oculto">
                     <h2>Mi flor</h2>
                     <p>Eres la flor más bonita de mi jardín.</p>
-                    <img src="fotos/IMG_20260812-215354.jpg" alt="Foto 11">
+                    <img src="fotos/opt/IMG20250812220827.jpg" alt="Foto 11" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -213,7 +225,8 @@
                 <div class="contenido-oculto">
                     <h2>Recuerdo en movimiento</h2>
                     <p>Un trocito de nosotros grabado para siempre.</p>
-                    <video src="fotos/VID_20250106-210712.mp4" controls></video>
+                    <video src="fotos/opt/VID20250110184211.mp4" poster="fotos/opt/poster-VID20250110184211.jpg"
+                        controls playsinline preload="none"></video>
                 </div>
             </div>
 
@@ -223,96 +236,118 @@
                 <div class="contenido-oculto">
                     <h2>Nuestra película</h2>
                     <p>Me encanta ver estos momentos y recordar lo felices que somos.</p>
-                    <video src="fotos/VID_20250727-161914_601.mp4" controls></video>
+                    <video src="fotos/opt/VID_20250727_161914_601.mp4"
+                        poster="fotos/opt/poster-VID_20250727_161914_601.jpg" controls playsinline
+                        preload="none"></video>
                 </div>
             </div>
 
-            <!-- DÍAS 14 AL 24 -->
+            <!-- DÍAS 14 AL 24 (textos provisionales: personalízalos) -->
             <div class="box" data-dia="14"><span>14</span>
                 <div class="contenido-oculto">
                     <h2>Día 14</h2>
-                    <p>Mi vida entera.</p><img src="fotos/IMG_20240413-180639.jpg" alt="Foto">
+                    <p>Mi vida entera.</p>
+                    <img src="fotos/opt/IMG20250130172932.jpg" alt="Foto 14" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="15"><span>15</span>
                 <div class="contenido-oculto">
                     <h2>Día 15</h2>
-                    <p>Abrazos.</p><img src="fotos/IMG_20241007-183121.jpg" alt="Foto">
+                    <p>Abrazos.</p>
+                    <img src="fotos/opt/IMG20241007183121.jpg" alt="Foto 15" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="16"><span>16</span>
                 <div class="contenido-oculto">
-                    <h2>Día 16</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Un día cualquiera contigo</h2>
+                    <p>No necesito días especiales si estoy contigo.</p>
+                    <img src="fotos/opt/IMG20250809213035.jpg" alt="Foto 16" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="17"><span>17</span>
                 <div class="contenido-oculto">
-                    <h2>Día 17</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Tu risa</h2>
+                    <p>Hay canciones que suenan a ti, y días que también.</p>
+                    <img src="fotos/opt/IMG20250809213043.jpg" alt="Foto 17" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="18"><span>18</span>
                 <div class="contenido-oculto">
-                    <h2>Día 18</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Pequeños momentos</h2>
+                    <p>Los mejores recuerdos caben en un instante.</p>
+                    <img src="fotos/opt/IMG20250612130903_exported_778_1749726597619.jpg" alt="Foto 18" loading="lazy"
+                        decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="19"><span>19</span>
                 <div class="contenido-oculto">
-                    <h2>Día 19</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Mi lugar seguro</h2>
+                    <p>Contigo todo pesa menos.</p>
+                    <img src="fotos/opt/IMG_20250719_212423_444.jpg" alt="Foto 19" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="20"><span>20</span>
                 <div class="contenido-oculto">
-                    <h2>Día 20</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Juntos</h2>
+                    <p>Sea lo que sea, si es contigo, suma.</p>
+                    <img src="fotos/opt/IMG_20260808_173820_354.jpg" alt="Foto 20" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="21"><span>21</span>
                 <div class="contenido-oculto">
-                    <h2>Día 21</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Tu mirada</h2>
+                    <p>Me pierdo en ella y no quiero que me encuentren.</p>
+                    <img src="fotos/opt/IMG_20260908_221606_026.jpg" alt="Foto 21" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="22"><span>22</span>
                 <div class="contenido-oculto">
-                    <h2>Día 22</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Nuestro caos</h2>
+                    <p>Un desastre muy nuestro, y aun así perfecto.</p>
+                    <img src="fotos/opt/1000043903.jpg" alt="Foto 22" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="23"><span>23</span>
                 <div class="contenido-oculto">
-                    <h2>Día 23</h2>
-                    <p>Texto bonito.</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg" alt="Foto">
+                    <!-- TODO: personalizar -->
+                    <h2>Nochebuena</h2>
+                    <p>Mañana hay regalo, pero hoy ya me tienes a mí.</p>
+                    <img src="fotos/opt/10000651
+                    98.jpg" alt="Foto 23" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="box" data-dia="24"><span>24</span>
                 <div class="contenido-oculto">
                     <h2>¡Feliz Navidad!</h2>
-                    <p>Te espero abajo para darte tu regalo real. 🎁❤️</p><img src="fotos/NOMBRE_DE_TU_FOTO.jpg"
-                        alt="Foto">
+                    <p>Te espero abajo para darte tu regalo real. 🎁❤️</p>
+                    <p class="regalo-final">🎁</p>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- MODAL -->
-    <div id="modal" class="modal">
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle del día">
         <div class="modal-content">
-            <span class="close">&times;</span>
+            <button class="close" type="button" aria-label="Cerrar">&times;</button>
             <div id="modal-contenido-dinamico"></div>
         </div>
     </div>
 
-    <div id="snow-container"></div>
+    <div id="snow-container" aria-hidden="true"></div>
     <!-- musica de fondo-->
     <audio id="musica-fondo" loop>
         <source src="audio/navidad.mp3" type="audio/mpeg">
     </audio>
 
-    <button id="btn-musica" aria-label="Activar o silenciar música">🔇</button>
+    <button id="btn-musica" type="button" aria-label="Activar o silenciar música" aria-pressed="false">🔇</button>
     <script src="interaccion.js"></script>
 </body>
 
