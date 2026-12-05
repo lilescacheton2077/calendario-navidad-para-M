@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // SEGURIDAD: fecha REAL del dispositivo (getDate = día del mes)
     const hoy = new Date();
-    const diaActual = 30;
+    const diaActual = hoy.getDate;
     const esDiciembre = hoy.getMonth() === 11; // 11 = diciembre
 
     function recordarAbierto(dia) {
