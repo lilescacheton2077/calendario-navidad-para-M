@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { introScreen.style.display = 'none'; }, 1000);
 
         // Arrancamos la música aprovechando el toque de la intro
-        musica.volume = 0.2;
+        musica.volume = 0.1;
         btnMusica.style.display = 'block';
         musica.play().then(actualizarBotonMusica).catch(err => {
             console.warn('El navegador bloqueó el audio:', err);

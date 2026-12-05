@@ -186,7 +186,7 @@ header p {
 }
 
 .box.opened span {
-    display: block;
+    display: none;
 }
 
 /* --- MODAL --- */
