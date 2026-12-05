@@ -1,13 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. INTRO
+    // 1. INTRO + AUDIO
     const introScreen = document.getElementById('intro-screen');
     const mainContent = document.getElementById('main-content');
+    const musica = document.getElementById('musica-fondo');
+    const btnMusica = document.getElementById('btn-musica');
 
     introScreen.addEventListener('click', () => {
         introScreen.classList.add('fade-out');
         mainContent.classList.remove('hidden');
         setTimeout(() => { introScreen.style.display = 'none'; }, 1000);
+
+        // Arrancamos la música aprovechando el toque de la intro
+        musica.volume = 0.4;
+        musica.play().then(() => {
+            btnMusica.style.display = 'block';
+            btnMusica.textContent = '🔊';
+        }).catch(err => {
+            console.warn('El navegador bloqueó el audio:', err);
+            btnMusica.style.display = 'block'; // plan B: que ella lo active manualmente
+        });
+    });
+
+    // Botón de silenciar/reactivar
+    btnMusica.addEventListener('click', () => {
+        if (musica.paused) {
+            musica.play();
+            btnMusica.textContent = '🔊';
+        } else {
+            musica.pause();
+            btnMusica.textContent = '🔇';
+        }
     });
 
     crearNieve();
